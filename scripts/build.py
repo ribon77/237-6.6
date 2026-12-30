@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path("openwrt")
-DEFAULT_DEVICE = "netcore_n60-pro"
+DEFAULT_DEVICE = "tplink_tl-xdr6088"
 NORMAL_TEMPLATES = ("mt7981-ax3000", "mt7986-ax6000", "mt7981-nowifi", "mt7986-nowifi")
 HIGH_TEMPLATE = "mt7975-ipailna-high-power"
 FEED_LINE = re.compile(
@@ -208,8 +208,8 @@ def configure():
             raise SystemExit(f"软件包仍被依赖选为预装：{name}")
 
     source_sha = git_revision(ROOT)
-    model = "N60 Pro" if device == DEFAULT_DEVICE else devices[key]
-    slug = "n60-pro" if device == DEFAULT_DEVICE else f"{subtarget}-{device.lower()}"
+    model = "XDR6088" if device == DEFAULT_DEVICE else devices[key]
+    slug = "TL-XDR6088" if device == DEFAULT_DEVICE else f"{subtarget}-{device.lower()}"
     template = template or "device-default"
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         out.write(f"device={device}\nsubtarget={subtarget}\nmodel={model}\nslug={slug}\n"
